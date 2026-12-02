@@ -89,4 +89,24 @@ describe('Breadcrumb', () => {
     expect(link).not.toHaveAttribute('intent')
     expect(link).not.toHaveAttribute('underline')
   })
+
+  it('should apply styling props on CurrentPage without leaking them to the DOM', () => {
+    render(
+      <Breadcrumb aria-label="Breadcrumb">
+        <Breadcrumb.Item>
+          <Breadcrumb.CurrentPage underline bold={false} intent="main">
+            Breadcrumb
+          </Breadcrumb.CurrentPage>
+        </Breadcrumb.Item>
+      </Breadcrumb>
+    )
+
+    const currentPage = screen.getByText('Breadcrumb')
+
+    expect(currentPage).toHaveClass('underline', 'text-main')
+    expect(currentPage).not.toHaveClass('font-medium')
+    expect(currentPage).not.toHaveAttribute('bold')
+    expect(currentPage).not.toHaveAttribute('intent')
+    expect(currentPage).not.toHaveAttribute('underline')
+  })
 })
