@@ -1,3 +1,7 @@
+## 18.3.1 (2026-12-02)
+
+This was a version bump only for @spark-ui/hooks to align it with other projects, there were no code changes.
+
 ## 18.3.0 (2026-11-17)
 
 This was a version bump only for @spark-ui/hooks to align it with other projects, there were no code changes.

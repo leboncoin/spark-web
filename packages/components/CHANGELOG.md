@@ -1,3 +1,13 @@
+## 18.3.1 (2026-12-02)
+
+### 🩹 Fixes
+
+- **components:** apply bold, intent and underline props on Breadcrumb.CurrentPage ([58adc3872](https://github.com/leboncoin/spark-web/commit/58adc3872))
+
+### ❤️ Thank You
+
+- alexandre cadiot
+
 ## 18.3.0 (2026-11-17)
 
 ### 🚀 Features
