@@ -57,6 +57,12 @@ An animated rectangle that slides to the active item. Rendered absolutely inside
 
 ## Examples
 
+### Sizes
+
+Use `size` to change the height of the items. `sm` fits next to compact actions, `md` is the default.
+
+<Canvas of={stories.Sizes} />
+
 ### With icons
 
 Items support any content including icons. Use `aria-label` on icon-only items.
@@ -130,6 +136,9 @@ You can remove the indicator by not rendering the `SegmentedControl.Indicator` c
 - Each item renders as `role="radio"` with `aria-checked` managed by Base UI.
 - Keyboard navigation: **Tab** moves focus into the group, **Arrow keys** move between items (roving tabindex — only one Tab stop for the entire group).
 - Icon-only items must have an accessible label via `aria-label`.
+- Keyboard focus is shown as an outline around the whole group, with or without `SegmentedControl.Indicator`.
 - The `SegmentedControl.Indicator` is `aria-hidden` and purely decorative.
+- Like a native radio group, `onValueChange` is not called when the user selects the item that is already checked.
+- The indicator slide and item color transitions are disabled when the user requests reduced motion (`prefers-reduced-motion: reduce`).
 - When used inside `FormField`, the group is automatically labelled via `aria-labelledby` and described via `aria-describedby`.
 - When not inside `FormField` (navigation use case), provide an accessible name via `aria-label` or `aria-labelledby` directly on `SegmentedControl`.
