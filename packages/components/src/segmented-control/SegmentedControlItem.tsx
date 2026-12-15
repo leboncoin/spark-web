@@ -28,7 +28,8 @@ export const SegmentedControlItem = ({
   ref,
   ...rest
 }: SegmentedControlItemProps) => {
-  const { checkedValue, onValueChange, name, rowLength, itemValues } = useSegmentedControlContext()
+  const { size, checkedValue, onValueChange, name, rowLength, itemValues } =
+    useSegmentedControlContext()
 
   const isChecked = checkedValue === value
 
@@ -80,7 +81,7 @@ export const SegmentedControlItem = ({
       data-disabled={disabled || undefined}
       disabled={disabled}
       tabIndex={isChecked ? 0 : -1}
-      className={itemStyles({ className })}
+      className={itemStyles({ size, className })}
       style={itemStyle}
       onClick={handleClick}
       {...rest}

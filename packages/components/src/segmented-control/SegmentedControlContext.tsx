@@ -1,6 +1,9 @@
 import { createContext, RefObject, useContext } from 'react'
 
+import type { SegmentedControlStylesProps } from './SegmentedControl.styles'
+
 export interface SegmentedControlContextInterface {
+  size: SegmentedControlStylesProps['size']
   checkedValue: string | null
   containerRef: RefObject<HTMLDivElement | null>
   onValueChange: (value: string) => void

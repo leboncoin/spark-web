@@ -54,6 +54,21 @@ export const Default: StoryFn = () => {
   )
 }
 
+const sizes = ['sm', 'md'] as const
+
+export const Sizes: StoryFn = _args => (
+  <div className="gap-lg flex flex-col">
+    {sizes.map(size => (
+      <SegmentedControl key={size} size={size} defaultValue="week">
+        <SegmentedControl.Indicator />
+        <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
+        <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
+        <SegmentedControl.Item value="month">Month</SegmentedControl.Item>
+      </SegmentedControl>
+    ))}
+  </div>
+)
+
 export const WithIcons: StoryFn = _args => (
   <SegmentedControl defaultValue="today">
     <SegmentedControl.Indicator />

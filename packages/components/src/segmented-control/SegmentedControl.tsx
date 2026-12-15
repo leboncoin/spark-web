@@ -39,6 +39,11 @@ export interface SegmentedControlProps
    */
   rowLength?: number
   /**
+   * Size of the items.
+   * @default 'md'
+   */
+  size?: SegmentedControlStylesProps['size']
+  /**
    * The name attribute for the radio group (used in form submissions).
    */
   name?: string
@@ -65,6 +70,7 @@ export const SegmentedControl = ({
   className,
   children,
   rowLength,
+  size = 'md',
   name: nameProp,
   ref,
   ...rest
@@ -75,12 +81,19 @@ export const SegmentedControl = ({
   const firstValue = getFirstItemValue(children)
 
   const isControlled = value !== undefined
-  const [internalValue, setInternalValue] = useState<string | null>(
-    () => defaultValue ?? firstValue
-  )
-  const checkedValue = isControlled ? (value ?? null) : internalValue
+  const [internalValue, setInternalValue] = useState<string | null>(defaultValue ?? null)
+  /**
+   * The value actually selected. Without one, the first item is displayed as checked,
+   * but the consumer has not been told about it yet.
+   */
+  const selectedValue = isControlled ? value : internalValue
+  const checkedValue = selectedValue ?? firstValue
 
   const handleValueChange = (newValue: string) => {
+    // Like a native radio group: selecting the item that is already selected is not a change.
+    // The first item displayed by default is not selected yet: clicking it reports the value.
+    if (newValue === selectedValue) return
+
     if (!isControlled) {
       setInternalValue(newValue)
     }
@@ -117,6 +130,7 @@ export const SegmentedControl = ({
   return (
     <SegmentedControlContext
       value={{
+        size,
         checkedValue,
         containerRef,
         onValueChange: handleValueChange,

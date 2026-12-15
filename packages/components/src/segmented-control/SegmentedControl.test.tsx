@@ -95,9 +95,51 @@ describe('SegmentedControl', () => {
       expect(screen.getByRole('radio', { name: 'Week' })).toHaveAttribute('aria-checked', 'true')
       expect(screen.getByRole('radio', { name: 'Day' })).toHaveAttribute('aria-checked', 'false')
     })
+
+    it('does not call onValueChange when clicking the defaultValue item', async () => {
+      const user = userEvent.setup()
+      const onValueChange = vi.fn()
+
+      renderSegmentedControl({ defaultValue: 'week', onValueChange })
+
+      await user.click(screen.getByRole('radio', { name: 'Week' }))
+
+      expect(onValueChange).not.toHaveBeenCalled()
+    })
+
+    it('calls onValueChange when clicking the first item displayed by default', async () => {
+      const user = userEvent.setup()
+      const onValueChange = vi.fn()
+
+      renderSegmentedControl({ onValueChange })
+
+      expect(screen.getByRole('radio', { name: 'Day' })).toHaveAttribute('aria-checked', 'true')
+
+      await user.click(screen.getByRole('radio', { name: 'Day' }))
+
+      expect(onValueChange).toHaveBeenCalledTimes(1)
+      expect(onValueChange).toHaveBeenCalledWith('day')
+    })
   })
 
   describe('controlled', () => {
+    it('calls onValueChange when clicking the first item while value is still undefined', async () => {
+      const user = userEvent.setup()
+      const onValueChange = vi.fn()
+
+      // e.g. a react-hook-form field without default value
+      render(
+        <SegmentedControl value={undefined} onValueChange={onValueChange}>
+          <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
+          <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
+        </SegmentedControl>
+      )
+
+      await user.click(screen.getByRole('radio', { name: 'Day' }))
+
+      expect(onValueChange).toHaveBeenCalledWith('day')
+    })
+
     it('reflects the controlled value', () => {
       renderSegmentedControl({ value: 'month' })
 
@@ -114,6 +156,37 @@ describe('SegmentedControl', () => {
 
       expect(onValueChange).toHaveBeenCalledTimes(1)
       expect(onValueChange).toHaveBeenCalledWith('week')
+    })
+
+    it('does not call onValueChange when clicking the item that is already selected', async () => {
+      const user = userEvent.setup()
+      const onValueChange = vi.fn()
+
+      renderSegmentedControl({ value: 'day', onValueChange })
+
+      await user.click(screen.getByRole('radio', { name: 'Day' }))
+
+      expect(onValueChange).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('size', () => {
+    it('renders medium items by default', () => {
+      renderSegmentedControl()
+
+      expect(screen.getByRole('radio', { name: 'Day' })).toHaveClass('default:min-h-sz-44')
+    })
+
+    it('renders small items when size is sm', () => {
+      render(
+        <SegmentedControl size="sm" defaultValue="day">
+          <SegmentedControl.Item value="day">Day</SegmentedControl.Item>
+          <SegmentedControl.Item value="week">Week</SegmentedControl.Item>
+        </SegmentedControl>
+      )
+
+      expect(screen.getByRole('radio', { name: 'Day' })).toHaveClass('default:min-h-sz-36')
+      expect(screen.getByRole('radio', { name: 'Day' })).not.toHaveClass('default:min-h-sz-44')
     })
   })
 
