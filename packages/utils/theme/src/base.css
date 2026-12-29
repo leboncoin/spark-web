@@ -211,7 +211,7 @@
   --spacing-sz-512: calc(32rem * var(--spacing-factor));
   --spacing-sz-544: calc(34rem * var(--spacing-factor));
   --spacing-sz-576: calc(36rem * var(--spacing-factor));
-  --spacing-sz-608: calc(39rem * var(--spacing-factor));
+  --spacing-sz-608: calc(38rem * var(--spacing-factor));
   --spacing-sz-640: calc(40rem * var(--spacing-factor));
   --spacing-sz-672: calc(42rem * var(--spacing-factor));
   --spacing-sz-704: calc(44rem * var(--spacing-factor));
